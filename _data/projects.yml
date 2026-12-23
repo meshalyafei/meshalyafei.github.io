@@ -7,7 +7,6 @@
   art: bench
 - name: Books
   text: The roadmap for my books.
-  link: https://claude.ai/artifact/PTnqMfBCL9NL2wP4xmNaRp
+  link: https://meshalyafei.github.io/Product-Roadmap/
   button: Open the book roadmap
-  note: Private for now
   art: books

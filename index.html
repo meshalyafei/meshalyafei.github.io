@@ -13,7 +13,7 @@ layout: default
       <i class="pull" aria-hidden="true"></i>
       <h2>{{ p.name }}</h2>
       <p>{{ p.text }}</p>
-      <div class="go"><a class="btn" href="{{ p.link }}">{{ p.button }}</a><span>{{ p.note }}</span></div>
+      <div class="go"><a class="btn" href="{{ p.link }}">{{ p.button }}</a>{% if p.note %}<span>{{ p.note }}</span>{% endif %}</div>
     </div>
   </article>
 {% endfor %}
