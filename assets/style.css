@@ -47,15 +47,12 @@ a { color: inherit; text-underline-offset: 4px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 1; background: var(--bg); padding: 8px 12px; }
 
-header, footer, .intro, .writing, .post { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, 16px); }
+header, footer, .writing, .post { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, 16px); }
 header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 12px; }
 header a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 header a:hover, footer a:hover { text-decoration: underline; }
 nav { display: flex; gap: 24px; }
-.name { font-size: 24px; font-weight: 700; }
-
-.intro { padding-block: clamp(16px, 3vw, 40px) 8px; }
-.intro p { margin: 12px 0 0; color: var(--soft); font-size: 18px; max-width: 60ch; }
+.name { font-size: clamp(36px, 5vw, 48px); font-weight: 700; }
 
 .stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stage article { display: grid; grid-template-rows: auto 1fr; }

@@ -1,4 +1,4 @@
-# Meshal's blog
+# M Y, a personal blog
 
 The site at https://meshalyafei.github.io/. GitHub builds it again each time a file changes, which takes a minute or two.
 
@@ -16,4 +16,4 @@ This repository is public, so anyone can read every file in it, including drafts
 
 - Project names, links and notes: `_data/projects.yml`
 - Colours: the top of `assets/style.css`
-- The headline: `index.html`
+- The name at the top: `title` in `_config.yml`

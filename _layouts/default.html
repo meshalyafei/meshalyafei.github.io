@@ -11,17 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-  <nav aria-label="Main">
-    <a href="{{ '/' | relative_url }}#projects">Projects</a>
-    <a href="{{ '/' | relative_url }}#writing">Writing</a>
-  </nav>
+  {% if page.url == "/" %}<h1 class="name">{{ site.title | escape }}</h1>{% else %}<a class="name" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }}, home page">{{ site.title | escape }}</a>{% endif %}
 </header>
 <main id="main">
 {{ content }}
