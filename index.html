@@ -1,38 +1,38 @@
 ---
 layout: default
 ---
-<section class="stage" id="projects" aria-label="Projects">
+<section class="stage" id="projects">
 {% for p in site.data.projects %}
   <article class="{{ p.art }}">
     {% if p.art == "bench" %}{% include bench.svg %}{% else %}{% include books.svg %}{% endif %}
     <div class="drawer">
       <i class="pull" aria-hidden="true"></i>
-      <h2>{{ p.name }}</h2>
-      <p>{{ p.text }}</p>
-      <div class="go"><a class="btn" href="{{ p.link }}">{{ p.button }}</a>{% if p.note %}<span>{{ p.note }}</span>{% endif %}</div>
+      <h2>{% include t.html en=p.name ar=p.name_ar %}</h2>
+      <p>{% include t.html en=p.text ar=p.text_ar %}</p>
+      <div class="go"><a class="btn" href="{{ p.link }}">{% include t.html en=p.button ar=p.button_ar %}</a>{% if p.note %}<span>{% include t.html en=p.note ar=p.note_ar %}</span>{% endif %}</div>
     </div>
   </article>
 {% endfor %}
 </section>
 <section class="writing" id="writing">
-  <h2>Writing</h2>
+  <h2>{% include t.html en="Writing" ar="الكتابات" %}</h2>
 {% if site.posts.size > 0 %}
   <ul>
   {% for post in site.posts %}
     <li>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+      {% include date.html date=post.date %}
       <div>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
+        <h3 dir="auto"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <p dir="auto">{{ post.excerpt | strip_html | truncate: 180 }}</p>
       </div>
-      {% if post.topic %}<span class="topic {{ post.topic | slugify }}">{{ post.topic | escape }}</span>{% endif %}
+      {% if post.topic %}{% include topic.html topic=post.topic %}{% endif %}
     </li>
   {% endfor %}
   </ul>
 {% else %}
   <div class="empty">
     <svg viewBox="0 0 220 120" aria-hidden="true"><path fill="var(--shade)" d="M8 108h204v6H8z"/><path fill="var(--page)" d="M110 104C84 88 50 86 18 94V26c32-8 66-6 92 10z"/><path fill="var(--page2)" d="M110 104c26-16 60-18 92-10V26c-32-8-66-6-92 10z"/><path d="M34 46c20-4 40-3 58 4M34 60c20-4 40-3 58 4M34 74c12-2 24-3 34-1" fill="none" stroke="var(--shade)" stroke-width="3" stroke-linecap="round"/><path d="M196 8 146 62l-6 16 16-6 50-54z" fill="var(--books)"/><path d="m146 62-6 16 16-6z" fill="var(--ink)"/></svg>
-    <p><b>No posts yet.</b> The first one will show up here.</p>
+    <p>{% include t.html en="<b>No posts yet.</b> The first one will show up here." ar="<b>لا توجد مقالات بعد.</b> سيظهر أول مقال هنا." %}</p>
   </div>
 {% endif %}
 </section>

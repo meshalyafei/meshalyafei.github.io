@@ -1,0 +1,4 @@
+{%- assign ar = include.topic -%}
+{%- if include.topic == "Electronics" %}{% assign ar = "الإلكترونيات" %}{% elsif include.topic == "Books" %}{% assign ar = "الكتب" %}{% endif -%}
+{%- assign en = include.topic | escape %}{% assign ar = ar | escape -%}
+<span class="topic {{ include.topic | slugify }}">{% include t.html en=en ar=ar %}</span>

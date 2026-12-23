@@ -13,13 +13,15 @@
     if (choice === 'dark' || choice === 'light') root.dataset.theme = choice; else delete root.dataset.theme;
     const button = document.getElementById('theme');
     if (!button) return;
-    const next = isDark() ? 'Light' : 'Dark';
-    button.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${isDark() ? sun : moon}</svg>${next}`;
-    button.setAttribute('aria-label', `Switch to ${next.toLowerCase()} mode`);
+    const next = isDark() ? 'Light' : 'Dark', arabic = root.lang === 'ar';
+    const word = arabic ? (isDark() ? 'فاتح' : 'داكن') : next;
+    button.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${isDark() ? sun : moon}</svg>${word}`;
+    button.setAttribute('aria-label', arabic ? `الوضع ال${word}` : `Switch to ${next.toLowerCase()} mode`);
   }
 
   read(); show();
   device.addEventListener('change', show);
+  addEventListener('langchange', show); // sent by the blog's lang.js
   addEventListener('storage', e => { if (e.key === KEY || e.key === null) { read(); show(); } });
   addEventListener('pageshow', e => { if (e.persisted) { read(); show(); } });
   document.addEventListener('DOMContentLoaded', () => {

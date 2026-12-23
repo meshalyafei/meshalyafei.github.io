@@ -1,11 +1,11 @@
 ---
 layout: default
 ---
-<article class="post">
+<article class="post" lang="{{ page.lang | default: 'en' }}" dir="{% if page.lang == 'ar' %}rtl{% else %}ltr{% endif %}">
   <h1>{{ page.title | escape }}</h1>
-  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.topic %}<span class="topic {{ page.topic | slugify }}">{{ page.topic | escape }}</span>{% endif %}</p>
+  <p class="meta">{% include date.html date=page.date %}{% if page.topic %}{% include topic.html topic=page.topic %}{% endif %}</p>
   <div class="body">
 {{ content }}
   </div>
-  <p class="back"><a href="{{ '/' | relative_url }}#writing">Back to all writing</a></p>
+  <p class="back"><a href="{{ '/' | relative_url }}#writing">{% include t.html en="Back to all writing" ar="العودة إلى كل الكتابات" %}</a></p>
 </article>

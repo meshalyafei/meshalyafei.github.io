@@ -34,34 +34,42 @@
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 
+/* Both languages are in every page; only the chosen one shows. */
+:root:not([lang=ar]) .ar, :root[lang=ar] .en { display: none; }
+
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 17px/1.6 "Instrument Sans", "Readex Pro", system-ui, sans-serif; overflow-x: clip; }
 main { flex: 1; container-type: inline-size; }
-h1, h2, h3, .name { font-family: Gabarito, "Trebuchet MS", system-ui, sans-serif; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1, h2, h3, .name { font-family: Gabarito, "Readex Pro", "Trebuchet MS", system-ui, sans-serif; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1:lang(ar):not(.name), h2:lang(ar), h3:lang(ar) { line-height: 1.4; }
 h1 { font-size: clamp(34px, 5.4vw, 52px); }
 h2 { font-size: clamp(28px, 3.6vw, 36px); }
 a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--books); outline-offset: 3px; border-radius: 4px; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 12px; z-index: 1; background: var(--bg); padding: 8px 12px; }
+.skip { position: absolute; top: 12px; inset-inline-start: 16px; z-index: 1; padding: 8px 12px; background: var(--bg); transform: translateY(-200%); }
+.skip:focus { transform: none; }
 
 /* One pair of side margins for everything, so all edges line up. On wide screens the content stops at 1320px. */
 header, footer, .writing { padding-inline: max(16px, 5vw, (100% - 1320px) / 2); }
 header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 12px; }
 header { position: relative; justify-content: center; }
-.theme { position: absolute; right: max(16px, 5vw, (100% - 1320px) / 2); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: none; color: inherit; font: 600 15px "Instrument Sans", system-ui, sans-serif; cursor: pointer; }
-.theme:hover { border-color: currentColor; }
+.tool { position: absolute; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: none; color: inherit; font: 600 15px "Instrument Sans", "Readex Pro", system-ui, sans-serif; cursor: pointer; }
+.lang { inset-inline-start: max(16px, 5vw, (100% - 1320px) / 2); }
+.theme { inset-inline-end: max(16px, 5vw, (100% - 1320px) / 2); }
+.tool:hover { border-color: currentColor; }
 header a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 header a:hover, footer a:hover { text-decoration: underline; }
 nav { display: flex; gap: 24px; }
 .name { font-size: clamp(36px, 5vw, 48px); font-weight: 700; }
 
-.stage { --side: max(16px, 5vw, (100cqw - 1320px) / 2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: clamp(16px, 4vw, 72px); }
+/* The cable runs from the bench to the books, so the drawing keeps its order in Arabic too. */
+.stage { direction: ltr; --side: max(16px, 5vw, (100cqw - 1320px) / 2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: clamp(16px, 4vw, 72px); }
 .stage article { display: grid; grid-template-rows: auto 1fr; }
 .art { display: block; width: calc(100% - var(--side)); height: auto; }
 .bench .art { margin-left: var(--side); }
 .drawer { position: relative; padding: 60px 24px 44px; text-align: center; color: var(--on); background: var(--electronics); }
+[dir=rtl] .drawer { direction: rtl; }
 .books .drawer { background: var(--books); }
 .drawer p { margin: 8px 0 20px; text-wrap: balance; }
 .pull { position: absolute; top: 22px; left: 50%; width: 84px; height: 12px; margin-left: -42px; border-radius: 6px; background: var(--on); opacity: .85; }
@@ -73,7 +81,10 @@ nav { display: flex; gap: 24px; }
 
 .writing { padding-block: clamp(40px, 6vw, 72px); }
 .writing ul { list-style: none; margin: 20px 0 0; padding: 0; }
-.writing li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding-block: 22px; border-top: 1px solid var(--line); }
+.writing li { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding-block: 22px; border-top: 1px solid var(--line); }
+/* Titles in either language line up on the same side. */
+.writing li { text-align: left; }
+[dir=rtl] .writing li { text-align: right; }
 .writing h3 { font-size: 24px; }
 .writing h3 a { text-decoration: none; }
 .writing h3 a:hover { text-decoration: underline; }

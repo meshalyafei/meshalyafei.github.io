@@ -1,13 +1,21 @@
-# The two drawers on the home page. Change the words or links here.
+# The two drawers on the home page. Change the words or links here. Lines ending in _ar are the Arabic version.
 - name: Electronics
+  name_ar: الإلكترونيات
   text: Electrical engineering projects, with their parts, steps and results.
+  text_ar: مشاريع في الهندسة الكهربائية، بقطعها وخطواتها ونتائجها.
   link: https://meshalyafei.github.io/Electrical-Engineering-projects/
   button: Open the project bench
+  button_ar: افتح طاولة المشاريع
   note: Password needed
+  note_ar: تحتاج إلى كلمة مرور
   art: bench
 - name: Books
+  name_ar: الكتب
   text: The roadmap for my books.
+  text_ar: خارطة الطريق لكتبي.
   link: https://meshalyafei.github.io/Product-Roadmap/
   button: Open the book roadmap
+  button_ar: افتح خارطة الكتب
   note: Password needed
+  note_ar: تحتاج إلى كلمة مرور
   art: books

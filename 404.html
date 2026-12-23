@@ -4,7 +4,7 @@ title: Page not found
 permalink: /404.html
 ---
 <article class="post">
-  <h1>Page not found</h1>
-  <p>That address doesn't lead anywhere. It may have moved.</p>
-  <p class="back"><a href="{{ '/' | relative_url }}">Go to the home page</a></p>
+  <h1>{% include t.html en="Page not found" ar="الصفحة غير موجودة" %}</h1>
+  <p>{% include t.html en="That address doesn't lead anywhere. It may have moved." ar="هذا العنوان لا يؤدي إلى أي صفحة. ربما نُقلت." %}</p>
+  <p class="back"><a href="{{ '/' | relative_url }}">{% include t.html en="Go to the home page" ar="اذهب إلى الصفحة الرئيسية" %}</a></p>
 </article>
