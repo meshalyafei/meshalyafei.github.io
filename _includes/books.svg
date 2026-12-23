@@ -1,4 +1,4 @@
-<svg class="art" viewBox="0 0 600 330" role="img" aria-label="Books standing and stacked by an arched window at sunset, with a copper wire marking the page of one">
+<svg class="art" viewBox="0 0 554 330" role="img" aria-label="Books standing and stacked by an arched window at sunset, with a copper wire marking the page of one">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
     <clipPath id="arch"><path d="M322 262V128a98 98 0 0 1 196 0v134z"/></clipPath>

@@ -37,7 +37,7 @@
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
-main { flex: 1; }
+main { flex: 1; container-type: inline-size; }
 h1, h2, h3, .name { font-family: Gabarito, "Trebuchet MS", system-ui, sans-serif; line-height: 1.1; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(34px, 5.4vw, 52px); }
 h2 { font-size: clamp(28px, 3.6vw, 36px); }
@@ -46,23 +46,26 @@ a { color: inherit; text-underline-offset: 4px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 1; background: var(--bg); padding: 8px 12px; }
 
-header, footer, .writing, .post { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, 16px); }
+/* One pair of side margins for everything, so all edges line up. On wide screens the content stops at 1320px. */
+header, footer, .writing { padding-inline: max(16px, 5vw, (100% - 1320px) / 2); }
 header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 12px; }
 header { position: relative; justify-content: center; }
-.theme { position: absolute; right: max(5vw, 16px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: none; color: inherit; font: 600 15px "Instrument Sans", system-ui, sans-serif; cursor: pointer; }
+.theme { position: absolute; right: max(16px, 5vw, (100% - 1320px) / 2); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: none; color: inherit; font: 600 15px "Instrument Sans", system-ui, sans-serif; cursor: pointer; }
 .theme:hover { border-color: currentColor; }
 header a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 header a:hover, footer a:hover { text-decoration: underline; }
 nav { display: flex; gap: 24px; }
 .name { font-size: clamp(36px, 5vw, 48px); font-weight: 700; }
 
-.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stage { --side: max(16px, 5vw, (100cqw - 1320px) / 2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: clamp(16px, 4vw, 72px); }
 .stage article { display: grid; grid-template-rows: auto 1fr; }
-.art { display: block; width: 100%; height: auto; }
-.drawer { position: relative; padding: 52px clamp(20px, 3.4vw, 48px) 32px; color: var(--on); background: var(--electronics); }
-.books .drawer { background: var(--books); }
+.art { display: block; width: calc(100% - var(--side)); height: auto; }
+.bench .art { margin-left: var(--side); }
+.drawer { position: relative; padding: 60px 32px 44px var(--side); color: var(--on); background: var(--electronics); }
+.books .drawer { padding: 60px var(--side) 44px clamp(24px, 4vw, 56px); background: var(--books); }
 .drawer p { margin: 8px 0 20px; max-width: 40ch; }
-.pull { position: absolute; top: 20px; left: 50%; width: 84px; height: 12px; margin-left: -42px; border-radius: 6px; background: var(--on); opacity: .85; }
+.pull { position: absolute; top: 22px; left: calc(50% + var(--side) / 2); width: 84px; height: 12px; margin-left: -42px; border-radius: 6px; background: var(--on); opacity: .85; }
+.books .pull { left: calc(50% - var(--side) / 2); }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border-radius: 8px; background: var(--on); color: var(--electronics); font-weight: 600; text-decoration: none; }
 .books .btn { color: var(--books); }
@@ -84,7 +87,7 @@ time { color: var(--soft); font-size: 15px; }
 .empty svg { width: 200px; }
 .empty p { margin: 0; font-size: 18px; }
 
-.post { max-width: 820px; padding-block: clamp(24px, 5vw, 64px); }
+.post { max-width: 820px; margin-inline: auto; padding-inline: max(5vw, 16px); padding-block: clamp(24px, 5vw, 64px); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0 32px; }
 .body { font-size: 18px; line-height: 1.7; }
 .body > * { max-width: 66ch; }
@@ -106,6 +109,10 @@ footer p { margin: 0; }
 
 @media (max-width: 600px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
+  .art, .bench .art { width: calc(100% - 2 * var(--side)); margin-inline: var(--side); }
+  .books .art { margin-top: 32px; }
+  .drawer, .books .drawer { padding-inline: var(--side); }
+  .pull, .books .pull { left: 50%; }
   .writing li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
