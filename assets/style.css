@@ -8,7 +8,6 @@
   --electronics: light-dark(#2f5d4a, #84b89c);
   --on: light-dark(#fdf5e6, #25170e);
   --line: light-dark(#d3c09c, #49301f);
-  --desk: light-dark(#a9794a, #4a2d1a);
 
   /* The drawing */
   --page: light-dark(#fffaf0, #f1e4cd);
@@ -60,7 +59,7 @@ nav { display: flex; gap: 24px; }
 .stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stage article { display: grid; grid-template-rows: auto 1fr; }
 .art { display: block; width: 100%; height: auto; }
-.drawer { position: relative; padding: 52px clamp(20px, 3.4vw, 48px) 32px; color: var(--on); background: var(--electronics); border: solid var(--desk); border-width: 16px 10px 20px; }
+.drawer { position: relative; padding: 52px clamp(20px, 3.4vw, 48px) 32px; color: var(--on); background: var(--electronics); }
 .books .drawer { background: var(--books); }
 .drawer p { margin: 8px 0 20px; max-width: 40ch; }
 .pull { position: absolute; top: 20px; left: 50%; width: 84px; height: 12px; margin-left: -42px; border-radius: 6px; background: var(--on); opacity: .85; }
