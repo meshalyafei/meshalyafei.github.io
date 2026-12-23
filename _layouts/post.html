@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="post">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.topic %}<span class="topic {{ page.topic | slugify }}">{{ page.topic | escape }}</span>{% endif %}</p>
+  <div class="body">
+{{ content }}
+  </div>
+  <p class="back"><a href="{{ '/' | relative_url }}#writing">Back to all writing</a></p>
+</article>

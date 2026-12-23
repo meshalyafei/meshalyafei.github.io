@@ -1,0 +1,13 @@
+# The two drawers on the home page. Change the words or links here.
+- name: Electronics
+  text: Electrical engineering projects, with their parts, steps and results.
+  link: https://meshalyafei.github.io/Electrical-Engineering-projects/
+  button: Open the project bench
+  note: Password needed
+  art: bench
+- name: Books
+  text: A roadmap for what to read next.
+  link: https://claude.ai/artifact/PTnqMfBCL9NL2wP4xmNaRp
+  button: Open the book roadmap
+  note: Private for now
+  art: books

@@ -1,0 +1,112 @@
+/* Colours. Each line is light-dark(day, night); change them here only. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#efe3cb, #25170e);
+  --ink: light-dark(#3a2414, #f1e4cd);
+  --soft: light-dark(#6b4d35, #cbb396);
+  --books: light-dark(#7a3e1d, #dd9c66);
+  --electronics: light-dark(#2f5d4a, #84b89c);
+  --on: light-dark(#fdf5e6, #25170e);
+  --line: light-dark(#d3c09c, #49301f);
+  --desk: light-dark(#a9794a, #4a2d1a);
+
+  /* The drawing */
+  --page: light-dark(#fffaf0, #f1e4cd);
+  --page2: light-dark(#f5e8d0, #dfcbad);
+  --shade: light-dark(#cdb68e, #b3966f);
+  --copper: light-dark(#b9692f, #e0955a);
+  --metal: light-dark(#4a3a2c, #6a5140);
+  --metal2: light-dark(#33261c, #937860);
+  --lamp: light-dark(#ffd894, #ffc978);
+  --led: light-dark(#d9402a, #ff6a45);
+  --frame: light-dark(#fdf5e6, #5a3a24);
+  --sky1: light-dark(#f3c78e, #35302f);
+  --sky2: light-dark(#fbe9c8, #cf7a48);
+  --sun: light-dark(#e8743b, #ffd08a);
+  --hill1: light-dark(#d2a366, #7e4a2c);
+  --hill2: light-dark(#b9854c, #4a2d1a);
+  --palm: light-dark(#2f5d4a, #1d3a2d);
+  --trunk: light-dark(#7a3e1d, #2c190e);
+  --b1: light-dark(#2f5d4a, #6fa388);
+  --b2: light-dark(#7a3e1d, #b06a3c);
+  --b3: light-dark(#3a2414, #dcc096);
+  --b4: light-dark(#d39a55, #7d4b29);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
+main { flex: 1; }
+h1, h2, h3, .name { font-family: Gabarito, "Trebuchet MS", system-ui, sans-serif; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5.4vw, 52px); }
+h2 { font-size: clamp(28px, 3.6vw, 36px); }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--books); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 1; background: var(--bg); padding: 8px 12px; }
+
+header, footer, .intro, .writing, .post { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, 16px); }
+header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 12px; }
+header a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+header a:hover, footer a:hover { text-decoration: underline; }
+nav { display: flex; gap: 24px; }
+.name { font-size: 24px; font-weight: 700; }
+
+.intro { padding-block: clamp(16px, 3vw, 40px) 8px; }
+.intro p { margin: 12px 0 0; color: var(--soft); font-size: 18px; max-width: 60ch; }
+
+.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stage article { display: grid; grid-template-rows: auto 1fr; }
+.art { display: block; width: 100%; height: auto; }
+.drawer { position: relative; padding: 52px clamp(20px, 3.4vw, 48px) 32px; color: var(--on); background: var(--electronics); border: solid var(--desk); border-width: 16px 10px 20px; }
+.books .drawer { background: var(--books); }
+.drawer p { margin: 8px 0 20px; max-width: 40ch; }
+.pull { position: absolute; top: 20px; left: 50%; width: 84px; height: 12px; margin-left: -42px; border-radius: 6px; background: var(--on); opacity: .85; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border-radius: 8px; background: var(--on); color: var(--electronics); font-weight: 600; text-decoration: none; }
+.books .btn { color: var(--books); }
+.btn:hover { text-decoration: underline; }
+.drawer :focus-visible { outline-color: var(--on); }
+
+.writing { padding-block: clamp(40px, 6vw, 72px); }
+.writing ul { list-style: none; margin: 20px 0 0; padding: 0; }
+.writing li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding-block: 22px; border-top: 1px solid var(--line); }
+.writing h3 { font-size: 24px; }
+.writing h3 a { text-decoration: none; }
+.writing h3 a:hover { text-decoration: underline; }
+.writing li p { margin: 6px 0 0; color: var(--soft); max-width: 62ch; }
+time { color: var(--soft); font-size: 15px; }
+.topic { padding: 2px 12px; border-radius: 6px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; }
+.topic.electronics { background: var(--electronics); color: var(--on); }
+.topic.books { background: var(--books); color: var(--on); }
+.empty { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 20px; }
+.empty svg { width: 200px; }
+.empty p { margin: 0; font-size: 18px; }
+
+.post { max-width: 820px; padding-block: clamp(24px, 5vw, 64px); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0 32px; }
+.body { font-size: 18px; line-height: 1.7; }
+.body > * { max-width: 66ch; }
+.body h2, .body h3 { margin: 1.6em 0 .5em; }
+.body h2 { font-size: 28px; }
+.body h3 { font-size: 22px; }
+.body a, .back a { color: var(--books); }
+.body img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+.body pre, .body table { display: block; max-width: 100%; overflow-x: auto; }
+.body pre { padding: 16px; border-radius: 8px; background: light-dark(#e3d3b3, #1a0f08); font-size: 15px; line-height: 1.5; }
+.body code { overflow-wrap: anywhere; }
+.body pre code { overflow-wrap: normal; }
+.body th, .body td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); text-align: start; }
+.body blockquote { margin-inline: 0; padding-inline-start: 24px; font-size: 21px; }
+.back { margin-top: 40px; }
+
+footer { border-top: 1px solid var(--line); color: var(--soft); }
+footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .writing li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

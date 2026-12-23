@@ -1,0 +1,12 @@
+title: Meshal
+description: Electronics and books, by Meshal.
+url: "https://meshalyafei.github.io"
+baseurl: ""
+permalink: /writing/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+exclude: [README.md]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}

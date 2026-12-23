@@ -1,0 +1,37 @@
+<svg class="art" viewBox="0 0 600 330" role="img" aria-label="An oscilloscope showing a wave, next to a lamp and a breadboard with a lit LED">
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lamp)" stop-opacity=".55"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d4a2c"/><stop offset="1" stop-color="#1f2816"/></linearGradient>
+  </defs>
+  <path d="M452 92 300 322h290L520 84z" fill="url(#glow)"/>
+  <!-- lamp -->
+  <path d="M560 316V196L488 78" fill="none" stroke="var(--metal2)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="560" cy="196" r="10" fill="var(--copper)"/>
+  <path d="M520 316c0-12 18-18 40-18s40 6 40 18v6h-80z" fill="var(--metal)"/>
+  <path d="M436 104c0-34 20-56 48-60 24-2 42 12 50 32z" fill="var(--copper)"/>
+  <path d="M436 104c0-34 20-56 48-60-20 14-30 32-30 55z" fill="#fff" opacity=".25"/>
+  <ellipse cx="485" cy="92" rx="50" ry="9" transform="rotate(-16 485 92)" fill="var(--lamp)"/>
+  <!-- oscilloscope -->
+  <path d="M48 314h286v10H48z" fill="#000" opacity=".22"/>
+  <path d="M130 124V98q0-10 10-10h96q10 0 10 10v26" fill="none" stroke="var(--metal2)" stroke-width="10"/>
+  <rect x="50" y="118" width="276" height="196" rx="14" fill="var(--metal)"/>
+  <path d="M264 118h48q14 0 14 14v168q0 14-14 14h-48z" fill="var(--metal2)"/>
+  <rect x="66" y="136" width="184" height="142" rx="10" fill="#17120d"/>
+  <rect x="73" y="143" width="170" height="128" rx="6" fill="url(#glass)"/>
+  <path d="M73 175h170M73 207h170M73 239h170M115 143v128M158 143v128M200 143v128" stroke="#a9b98a" stroke-opacity=".22"/>
+  <path d="M73 207c10-58 32-58 42.500 0s32 58 42.500 0 32-58 42.500 0 32 58 42.500 0" fill="none" stroke="#e4f2b8" stroke-width="4"/>
+  <path d="M82 150h50l-50 60z" fill="#fff" opacity=".07"/>
+  <g fill="var(--page)"><circle cx="288" cy="154" r="15"/><circle cx="288" cy="198" r="15"/></g>
+  <path d="M288 154v-13M288 198l9-10" stroke="#2a1d15" stroke-width="4" stroke-linecap="round"/>
+  <g fill="var(--copper)"><circle cx="279" cy="240" r="6"/><circle cx="299" cy="240" r="6"/><circle cx="279" cy="292" r="8"/><circle cx="305" cy="292" r="8"/></g>
+  <circle cx="279" cy="292" r="3" fill="#2a1d15"/><circle cx="305" cy="292" r="3" fill="#2a1d15"/>
+  <path d="M68 314h24v8H68zM284 314h24v8h-24z" fill="#17120d"/>
+  <!-- breadboard -->
+  <path d="M352 296h152l14 26H340z" fill="var(--page)"/><path d="M340 322h178v7H340z" fill="var(--shade)"/>
+  <path d="M362 304h134M358 315h144" stroke="var(--shade)" stroke-width="3" stroke-dasharray="3 5"/>
+  <path d="M398 284h42l5 20h-52z" fill="#17120d"/><path d="M398 304v7M408 304v7M418 304v7M428 304v7M438 304v7" stroke="var(--metal2)" stroke-width="3"/>
+  <path d="M474 308v-28M482 308v-28" stroke="var(--metal2)" stroke-width="3"/>
+  <circle cx="478" cy="266" r="26" fill="var(--led)" opacity=".28"/><path d="M467 282v-14a11 11 0 0 1 22 0v14z" fill="var(--led)"/><path d="M471 270a7 7 0 0 1 6-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M305 292c22 0 14 14 30 14h32" fill="none" stroke="var(--copper)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M496 313c34 14 60 10 104 10" fill="none" stroke="var(--copper)" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg class="art" viewBox="0 0 600 330" role="img" aria-label="Books standing and stacked by an arched window at sunset, with a copper wire marking the page of one">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    <clipPath id="arch"><path d="M322 262V128a98 98 0 0 1 196 0v134z"/></clipPath>
+  </defs>
+  <!-- window -->
+  <path d="M308 270V128a112 112 0 0 1 224 0v142z" fill="var(--frame)"/>
+  <g clip-path="url(#arch)">
+    <path d="M322 30h196v232H322z" fill="url(#sky)"/>
+    <circle cx="456" cy="168" r="32" fill="var(--sun)"/>
+    <path d="M322 196c50-34 90-22 124-4 30 14 52 4 72-6v80H322z" fill="var(--hill1)"/>
+    <path d="M322 232c44-28 98-20 196 2v30H322z" fill="var(--hill2)"/>
+    <path d="M364 236C367 180 370 158 374 124h5C376 169 375 191 375 236z" fill="var(--trunk)"/><path d="M376 124Q351 114 326 146Q353 129 376 127zM376 124Q350 102 324 122Q352 117 376 127zM376 124Q358 90 341 99Q360 106 376 127zM376 124Q374 84 371 86Q376 99 376 127zM376 124Q391 89 406 96Q393 104 376 127zM376 124Q402 102 428 122Q404 117 376 127zM376 124Q401 114 426 146Q403 129 376 127z" fill="var(--palm)"/><circle cx="369" cy="132" r="4" fill="var(--copper)"/><circle cx="376" cy="133" r="4" fill="var(--copper)"/><circle cx="383" cy="132" r="4" fill="var(--copper)"/>
+    <path d="M482 240C485 207 488 194 492 174h5C494 200 493 214 493 240z" fill="var(--trunk)"/><path d="M494 174Q479 168 464 188Q481 177 494 177zM494 174Q478 161 462 172Q480 170 494 177zM494 174Q484 154 473 159Q486 163 494 177zM494 174Q492 150 491 152Q494 159 494 177zM494 174Q503 153 512 158Q505 162 494 177zM494 174Q510 161 526 172Q512 170 494 177zM494 174Q509 168 524 188Q511 177 494 177z" fill="var(--palm)"/><circle cx="487" cy="182" r="4" fill="var(--copper)"/><circle cx="494" cy="183" r="4" fill="var(--copper)"/><circle cx="501" cy="182" r="4" fill="var(--copper)"/>
+  </g>
+  <path d="M420 30v232M322 128h196" stroke="var(--frame)" stroke-width="7"/>
+  <path d="M296 262h248v14H296z" fill="var(--frame)"/><path d="M296 276h248v5H296z" fill="#000" opacity=".2"/>
+  <!-- standing books -->
+  <path d="M60 320h470v8H60z" fill="#000" opacity=".22"/>
+  <g>
+    <path d="M70 118h42v204H70z" fill="var(--b1)"/><path d="M98 118h14v204H98z" fill="#000" opacity=".16"/><path d="M70 142h42v7H70zM70 290h42v7H70z" fill="var(--copper)"/>
+    <path d="M112 88h52v234h-52z" fill="var(--b2)"/><path d="M148 88h16v234h-16z" fill="#000" opacity=".16"/><path d="M124 118h20v78h-20z" fill="var(--page)"/>
+    <path d="M164 140h34v182h-34z" fill="var(--b3)"/><path d="M187 140h11v182h-11z" fill="#000" opacity=".16"/><path d="M164 164h34v5h-34zM164 174h34v5h-34z" fill="var(--b4)"/>
+    <g transform="rotate(-11 240 322)"><path d="M212 108h44v214h-44z" fill="var(--b4)"/><path d="M242 108h14v214h-14z" fill="#000" opacity=".14"/><circle cx="228" cy="150" r="9" fill="var(--b1)"/><path d="M212 286h44v6h-44z" fill="var(--b1)"/></g>
+  </g>
+  <!-- stack with the wire as a bookmark -->
+  <path d="M304 288h214v34H304z" fill="var(--b2)"/><path d="M314 293h204v24H314z" fill="var(--page)"/><path d="M314 301h204M314 309h204" stroke="var(--shade)" stroke-width="2"/><path d="M304 288h16v34h-16z" fill="#000" opacity=".15"/>
+  <path d="M322 256h180v32H322z" fill="var(--b1)"/><path d="M332 261h170v22H332z" fill="var(--page2)"/><path d="M332 268h170M332 276h170" stroke="var(--shade)" stroke-width="2"/>
+  <path d="M312 228h178v28H312z" fill="var(--b4)"/><path d="M322 233h168v18H322z" fill="var(--page)"/><path d="M322 242h168" stroke="var(--shade)" stroke-width="2"/>
+  <!-- cup -->
+  <path d="M374 180h62l-6 40q-2 8-10 8h-30q-8 0-10-8z" fill="var(--page)"/><path d="M418 180h18l-6 40q-2 8-10 8h-10z" fill="var(--shade)"/><path d="M435 190c22-4 20 26-4 24" fill="none" stroke="var(--shade)" stroke-width="6"/>
+  <path d="M396 168c-8-10 8-16 0-28M414 168c-8-10 8-16 0-28" fill="none" stroke="var(--page)" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  <path d="M0 323h274c34 0 6-52 48-52h60" fill="none" stroke="var(--copper)" stroke-width="5" stroke-linecap="round"/>
+</svg>
